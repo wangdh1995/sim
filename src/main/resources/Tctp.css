@@ -1,0 +1,18 @@
+.split-pane:horizontal > .split-pane-divider {
+   -fx-background-color: transparent;
+}
+.split-pane:vertical > .split-pane-divider {
+   -fx-background-color: transparent;
+}
+
+.first-titled-pane:expanded>*.title{
+	-fx-background-color : #516e98;
+}
+
+.titled-pane:expanded>*.title{
+	-fx-background-color : #516e98;
+}
+
+.titled-pane:collapsed>*.title{
+	-fx-background-color : #668abe;
+}

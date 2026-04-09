@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.control.TreeTableColumn?>
+<?import javafx.scene.control.TreeTableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<?import com.jfoenix.controls.JFXToolbar?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.shforegoer.sim.controller.executor.ExeMenuTreeHieraViewCtrl">
+    <children>
+        <BorderPane fx:id="flexBP" minHeight="500.0" minWidth="300.0">
+            <center>
+                <VBox minWidth="300.0" spacing="10.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <JFXToolbar>
+                            <left>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0" BorderPane.alignment="CENTER">
+                                    <!--<JFXButton fx:id="backBTN" minWidth="-Infinity" onAction="#backSpace">
+                                        <tooltip>
+                                            <Tooltip text="BackSpace" />
+                                        </tooltip>
+                                        <HBox.margin>
+                                            <Insets top="5.0" />
+                                        </HBox.margin>
+                                    </JFXButton>-->
+                                </HBox>
+                            </left>
+                            <right>
+                                <HBox alignment="CENTER_RIGHT" spacing="5.0" BorderPane.alignment="CENTER">
+                                    <JFXButton fx:id="importBTN" minWidth="-Infinity" onAction="#importResult">
+                                        <tooltip>
+                                            <Tooltip text="导入结果" />
+                                        </tooltip>
+                                        <HBox.margin>
+                                            <Insets top="5.0" />
+                                        </HBox.margin>
+                                    </JFXButton>
+                                    <!--<JFXButton fx:id="exportBTN" minWidth="-Infinity" onAction="#exportConfig">
+                                        <tooltip>
+                                            <Tooltip text="Export" />
+                                        </tooltip>
+                                        <HBox.margin>
+                                            <Insets top="5.0" />
+                                        </HBox.margin>
+                                    </JFXButton>-->
+                                    <JFXButton fx:id="topologyBTN" minWidth="-Infinity" onAction="#showTopo">
+                                        <tooltip>
+                                            <Tooltip text="查看拓扑" />
+                                        </tooltip>
+                                        <HBox.margin>
+                                            <Insets top="5.0" />
+                                        </HBox.margin>
+                                    </JFXButton>
+                                </HBox>
+                            </right>
+                        </JFXToolbar>
+                        <Separator prefWidth="200.0">
+                            <VBox.margin>
+                                <Insets bottom="-5.0" left="5.0" right="5.0" top="-5.0" />
+                            </VBox.margin>
+                        </Separator>
+                        <TreeTableView fx:id="dataHieraTTV" minWidth="300.0" prefHeight="200.0" prefWidth="300.0" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TreeTableColumn fx:id="nameCol" prefWidth="200.0" text="Simulation Project" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TreeTableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TreeTableView>
+                    </children>
+                </VBox>
+            </center>
+        </BorderPane>
+    </children>
+</fx:root>

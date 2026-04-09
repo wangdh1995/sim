@@ -1,0 +1,379 @@
+#include <opnet.h>
+#include <ema.h>
+#include <opnet_emadefs.h>
+#include <opnet_constants.h>
+
+
+
+/* array for all textlist attributes in model */
+Prg_List*		prg_lptr [ {{ prg_count }} ];
+
+/* array for all objects in model */
+EmaT_Object_Id		obj [ {{ obj_count }}];
+
+
+int
+main (int argc, char* argv [])
+	{
+	EmaT_Model_Id			model_id;
+	int					i;
+
+	/* initialize EMA package */
+	Ema_Init (EMAC_MODE_ERR_PRINT | EMAC_MODE_REL_60, argc, argv);
+
+	/* create an empty model */
+	model_id = Ema_Model_Create (MOD_NETWORK);
+
+
+
+	/* create all objects */
+	obj [0] = Ema_Object_Create (model_id, OBJ_NT_SUBNET_FIX);
+	obj [1] = Ema_Object_Create (model_id, OBJ_NT_SUBNET_VIEW);
+	obj [2] = Ema_Object_Create (model_id, OBJ_NT_SUBNET_VIEW);
+	obj [3] = Ema_Object_Create (model_id, OBJ_NT_SUBNET_FIX);
+	obj [4] = Ema_Object_Create (model_id, OBJ_NT_SUBNET_VIEW);
+	obj [5] = Ema_Object_Create (model_id, OBJ_NT_SUBNET_VIEW);
+	{% for item in opnet_node_list %}
+	obj [{{item.ema_obj_id}}] = Ema_Object_Create (model_id, OBJ_NT_NODE_FIXED);
+	{% endfor %}
+	{% if opnet_link_list|length > 0 %}
+	obj [{{OBJ_ATTR_PROS_id}}] = Ema_Object_Create (model_id, OBJ_ATTR_PROPS);
+	{% endif %}
+	{% for item in opnet_link_list %}
+	obj [{{item.ema_obj_id}}] = Ema_Object_Create(model_id, OBJ_NT_PTDUP_LINK);
+	obj [{{item.ema_pos_1_id}}] = Ema_Object_Create(model_id, OBJ_NT_POS);
+	obj [{{item.ema_pos_2_id}}] = Ema_Object_Create(model_id, OBJ_NT_POS);
+	{% endfor %}
+	{% for i in range(5) %}
+	obj [{{obj_count-5+i}}] = Ema_Object_Create (model_id, OBJ_NT_ISO_ELEV_MAP_COLOR_SETTING);
+	{% endfor %}
+
+	/* assign attrs for object OBJ_ATTR_PROPS */
+	prg_lptr [5] = (Prg_List *)prg_list_create ();
+	Ema_Object_Attr_Set (model_id, obj [{{OBJ_ATTR_PROS_id}}], 
+		"units",                COMP_CONTENTS, "",
+		"default value",        COMP_CONTENTS_TYPE, EMAC_STRING,
+		"default value",        COMP_CONTENTS, "",
+		"comments",             COMP_CONTENTS, prg_lptr [5],
+		"symbol map list",      COMP_INTENDED, EMAC_DISABLED,
+		"flags",                COMP_CONTENTS, 0,
+		"data type",            COMP_CONTENTS, 3,
+		"count properties",     COMP_INTENDED, EMAC_DISABLED,
+		"list attribute definitions",COMP_INTENDED, EMAC_DISABLED,
+		EMAC_EOL);
+
+
+
+	/* set the model level attributes */
+	/* create and init prg list 'prg_lptr [0]' */
+	prg_lptr [0] = (Prg_List *)prg_list_create ();
+	/* create and init prg list 'prg_lptr [1]' */
+	prg_lptr [1] = (Prg_List *)prg_list_create ();
+	prg_list_strings_append (prg_lptr [1], 
+		"custom_model_list",
+		"internet_toolbox",
+		PRGC_NIL);
+
+	/* create and init prg list 'prg_lptr [2]' */
+	prg_lptr [2] = (Prg_List *)prg_list_create ();
+	Ema_Model_Attr_Set (model_id,
+		"ext fileset",          COMP_CONTENTS, prg_lptr [0],
+		"keywords list",        COMP_CONTENTS, prg_lptr [1],
+		"view subnet",          COMP_CONTENTS, obj [0],
+		{% for i in range(5) %}
+		"iso elev map color levels",COMP_ARRAY_CONTENTS ({{i}}), obj [{{obj_count-5+i}}],
+		{% endfor %}
+		"iso elev map label color",COMP_CONTENTS, 0,
+		"view index list",      COMP_CONTENTS, prg_lptr [2],
+		EMAC_EOL);
+
+
+
+	/* assign attrs for object 'obj [0]' */
+	/* create and init prg list 'prg_lptr [3]' */
+	prg_lptr [3] = (Prg_List *)prg_list_create ();
+	Ema_Object_Attr_Set (model_id, obj [0], 
+		"name",                 COMP_CONTENTS, "top",
+		"name",                 COMP_USER_INTENDED, EMAC_ENABLED,
+		"x position",           COMP_CONTENTS, (double) 0,
+		"x position",           COMP_USER_INTENDED, EMAC_ENABLED,
+		"y position",           COMP_CONTENTS, (double) 0,
+		"y position",           COMP_USER_INTENDED, EMAC_ENABLED,
+		"x span",               COMP_CONTENTS, (double) 360,
+		"x span",               COMP_USER_INTENDED, EMAC_ENABLED,
+		"y span",               COMP_CONTENTS, (double) 180,
+		"y span",               COMP_USER_INTENDED, EMAC_ENABLED,
+		"icon name",            COMP_CONTENTS, "subnet",
+		"icon name",            COMP_INTENDED, EMAC_DISABLED,
+		"map",                  COMP_CONTENTS, "world",
+		"map",                  COMP_USER_INTENDED, EMAC_ENABLED,
+		"subnet",               COMP_CONTENTS, EMAC_NULL_OBJ_ID,
+		"view stack",           COMP_ARRAY_CONTENTS (0), obj [1],
+		EMAC_EOL);
+
+	Ema_Object_Attr_Set (model_id, obj [0], 
+		"view stack",           COMP_ARRAY_CONTENTS (1), obj [2],
+		"grid unit",            COMP_CONTENTS, 5,
+		"ui status",            COMP_CONTENTS, 0,
+		"iso-elev-map list",    COMP_CONTENTS, prg_lptr [3],
+		"iso-elev-map line threshold",COMP_CONTENTS, (double) 50,
+		"view",                 COMP_CONTENTS, "Default View",
+		"view mode",            COMP_CONTENTS, 0,
+		"view positions",       COMP_INTENDED, EMAC_DISABLED,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [3]' */
+	/* create and init prg list 'prg_lptr [4]' */
+	prg_lptr [4] = (Prg_List *)prg_list_create ();
+	Ema_Object_Attr_Set (model_id, obj [3], 
+		"name",                 COMP_CONTENTS, "Logical Network",
+		"name",                 COMP_USER_INTENDED, EMAC_ENABLED,
+		"user id",              COMP_CONTENTS, 0,
+		"user id",              COMP_USER_INTENDED, EMAC_ENABLED,
+		"x position",           COMP_CONTENTS, (double) 0,
+		"x position",           COMP_USER_INTENDED, EMAC_ENABLED,
+		"y position",           COMP_CONTENTS, (double) 0,
+		"y position",           COMP_USER_INTENDED, EMAC_ENABLED,
+		"x span",               COMP_CONTENTS, (double) 0.00089831528423,
+		"x span",               COMP_USER_INTENDED, EMAC_ENABLED,
+		"y span",               COMP_CONTENTS, (double) 0.00089831528412,
+		"y span",               COMP_USER_INTENDED, EMAC_ENABLED,
+		"priority",             COMP_CONTENTS, 0,
+		"priority",             COMP_USER_INTENDED, EMAC_ENABLED,
+		"outline color",        COMP_CONTENTS, 1073742079,
+		"outline color",        COMP_USER_INTENDED, EMAC_ENABLED,
+		EMAC_EOL);
+
+	Ema_Object_Attr_Set (model_id, obj [3], 
+		"icon name",            COMP_CONTENTS, "subnet",
+		"icon name",            COMP_USER_INTENDED, EMAC_ENABLED,
+		"map",                  COMP_CONTENTS, "NONE",
+		"map",                  COMP_USER_INTENDED, EMAC_ENABLED,
+		"subnet",               COMP_CONTENTS, obj [0],
+		"view stack",           COMP_ARRAY_CONTENTS (0), obj [4],
+		"view stack",           COMP_ARRAY_CONTENTS (1), obj [5],
+		"grid unit",            COMP_CONTENTS, 0,
+		"doc file",             COMP_CONTENTS, "nt_fixed_subnet",
+		"doc file",             COMP_USER_INTENDED, EMAC_ENABLED,
+		"ui status",            COMP_CONTENTS, 0,
+		"iso-elev-map list",    COMP_CONTENTS, prg_lptr [4],
+		"iso-elev-map line threshold",COMP_CONTENTS, (double) 50,
+		"view",                 COMP_CONTENTS, "Default View",
+		"view mode",            COMP_CONTENTS, 0,
+		"view positions",       COMP_INTENDED, EMAC_DISABLED,
+		EMAC_EOL);
+
+	/* assign for node fixed */
+	{% for item in opnet_node_list %}
+	/* assign attrs for object 'obj [{{item.ema_obj_id}}]' */
+	Ema_Object_Attr_Set (model_id, obj [{{item.ema_obj_id}}], 
+		"name",                 COMP_CONTENTS, "{{item.attr_dir['name']}}",
+		"name",                 COMP_USER_INTENDED, EMAC_ENABLED,
+		"model",                COMP_CONTENTS, "{{item.attr_dir['model']}}",
+		"model",                COMP_USER_INTENDED, EMAC_ENABLED,
+		"x position",           COMP_CONTENTS, (double) {{item.attr_dir['x position']}},
+		"x position",           COMP_USER_INTENDED, EMAC_ENABLED,
+		"y position",           COMP_CONTENTS, (double)  {{item.attr_dir['y position']}},
+		"y position",           COMP_USER_INTENDED, EMAC_ENABLED,
+		"icon name",            COMP_CONTENTS, "{{item.attr_dir['icon name']}}",
+		"icon name",            COMP_INTENDED, EMAC_DISABLED,
+		"icon name",            COMP_USER_INTENDED, EMAC_ENABLED,
+		"doc file",             COMP_CONTENTS, "{{item.attr_dir['doc file']}}",
+		"doc file",             COMP_INTENDED, EMAC_DISABLED,
+		"doc file",             COMP_USER_INTENDED, EMAC_ENABLED,
+		"subnet",               COMP_CONTENTS, obj [3],
+		"alias",                COMP_INTENDED, EMAC_DISABLED,
+		"tooltip",              COMP_CONTENTS, "{{item.attr_dir['tooltip']}}",
+		"tooltip",              COMP_USER_INTENDED, EMAC_ENABLED,
+		"ui status",            COMP_CONTENTS, 0,
+		"view positions",       COMP_INTENDED, EMAC_DISABLED,
+		EMAC_EOL);
+	{% if item.attr_dir['model'] == 'minecraft_config' %}
+	Ema_Object_Prom_Attr_Set (model_id, obj [{{item.ema_obj_id}}], 
+		"config.app_json_path", obj [{{OBJ_ATTR_PROS_id}}]);
+	Ema_Object_Attr_Set (model_id, obj [{{item.ema_obj_id}}], 
+		"config.app_json_path",     COMP_PROMOTE, EMAC_DISABLED,
+		"config.app_json_path",     COMP_CONTENTS, "{{app_json_path}}",
+		"config.app_json_path",     COMP_USER_INTENDED, EMAC_ENABLED,
+		EMAC_EOL);
+	{% endif %}
+	{% endfor %}
+
+	/* assign for link */
+	{% for item in opnet_link_list %}
+	/* assign attrs for object 'obj [{{item.ema_obj_id}}]' */
+	/* create and init prg list 'prg_lptr [{{item.ema_prg_1_id}}]' */
+	prg_lptr[{{item.ema_prg_1_id}}] = (Prg_List *)prg_list_create();
+	/* create and init prg list 'prg_lptr [{{item.ema_prg_2_id}}]' */
+	prg_lptr[{{item.ema_prg_2_id}}] = (Prg_List *)prg_list_create();
+	Ema_Object_Attr_Set(model_id, obj[{{item.ema_obj_id}}],
+						"name", COMP_CONTENTS, "{{item.attr_dir['name']}}",
+						"name", COMP_USER_INTENDED, EMAC_ENABLED,
+						"model", COMP_CONTENTS, "{{item.attr_dir['model']}}",
+						"model", COMP_USER_INTENDED, EMAC_ENABLED,
+						"transmitter a", COMP_CONTENTS, "{{item.attr_dir['transmitter a']}}",
+						"transmitter a", COMP_USER_INTENDED, EMAC_ENABLED,
+						"transmitter b", COMP_CONTENTS, "{{item.attr_dir['transmitter b']}}",
+						"transmitter b", COMP_USER_INTENDED, EMAC_ENABLED,
+						"receiver a", COMP_CONTENTS, "{{item.attr_dir['receiver a']}}",
+						"receiver a", COMP_USER_INTENDED, EMAC_ENABLED,
+						"receiver b", COMP_CONTENTS, "{{item.attr_dir['receiver b']}}",
+						"receiver b", COMP_USER_INTENDED, EMAC_ENABLED,
+						// "data rate", COMP_CONTENTS, (double)100000000,
+						// "data rate", COMP_INTENDED, EMAC_DISABLED,
+						// "packet formats", COMP_CONTENTS, "ethernet_v2",
+						// "packet formats", COMP_INTENDED, EMAC_DISABLED,
+						// "packet formats", COMP_USER_INTENDED, EMAC_ENABLED,
+						"delay", COMP_CONTENTS_SYMBOL, "Distance Based",
+						"delay", COMP_INTENDED, EMAC_DISABLED,
+						"txdel model", COMP_CONTENTS, "eth_hub_txdel_bgutil",
+						"txdel model", COMP_INTENDED, EMAC_DISABLED,
+						"propdel model", COMP_CONTENTS, "dpt_propdel_bgutil",
+						"propdel model", COMP_INTENDED, EMAC_DISABLED,
+						"error model", COMP_CONTENTS, "error_zero_err",
+						"error model", COMP_INTENDED, EMAC_DISABLED,
+						"ecc model", COMP_CONTENTS, "ecc_zero_err_bgutil",
+						"ecc model", COMP_INTENDED, EMAC_DISABLED,
+						"color", COMP_CONTENTS, 1082458112,
+						"color", COMP_USER_INTENDED, EMAC_ENABLED,
+						"site a", COMP_CONTENTS, obj[{{item.srcNode_id}}],
+						"site b", COMP_CONTENTS, obj[{{item.destNode_id}}],
+						"path", COMP_ARRAY_CONTENTS(0), obj[{{item.ema_pos_1_id}}],
+						"path", COMP_ARRAY_CONTENTS(1), obj[{{item.ema_pos_2_id}}],
+						"subnet", COMP_CONTENTS, obj[3],
+						"doc file", COMP_CONTENTS, "{{item.attr_dir['doc file']}}",
+						"doc file", COMP_USER_INTENDED, EMAC_ENABLED,
+						"tooltip", COMP_CONTENTS, "{{item.attr_dir['tooltip']}}",
+						"tooltip", COMP_USER_INTENDED, EMAC_ENABLED,
+						"line style", COMP_CONTENTS, "{{item.attr_dir['line style']}}",
+						"line style", COMP_USER_INTENDED, EMAC_ENABLED,
+						"thickness", COMP_CONTENTS, {{item.attr_dir['thickness']}},
+						"thickness", COMP_USER_INTENDED, EMAC_ENABLED,
+						"arrowheads", COMP_CONTENTS, "head and tail",
+						"arrowheads", COMP_USER_INTENDED, EMAC_ENABLED,
+						"symbol", COMP_CONTENTS, "{{item.attr_dir['symbol']}}",
+						"symbol", COMP_USER_INTENDED, EMAC_ENABLED,
+						"ui status", COMP_CONTENTS, 512,
+						"Node A Interface Aliases", COMP_CONTENTS, prg_lptr[{{item.ema_prg_1_id}}],
+						"Node A Interface Aliases", COMP_USER_INTENDED, EMAC_ENABLED,
+						"Node B Interface Aliases", COMP_CONTENTS, prg_lptr[{{item.ema_prg_2_id}}],
+						"Node B Interface Aliases", COMP_USER_INTENDED, EMAC_ENABLED,
+						"view paths", COMP_INTENDED, EMAC_DISABLED,
+						EMAC_EOL);
+
+	/* assign attrs for object 'obj [{{item.ema_pos_1_id}}]' */
+	Ema_Object_Attr_Set(model_id, obj[{{item.ema_pos_1_id}}],
+						"x", COMP_CONTENTS, (double){{item.attr_dir['polyline [0].x']}},
+						"y", COMP_CONTENTS, (double){{item.attr_dir['polyline [0].y']}},
+						EMAC_EOL);
+
+	/* assign attrs for object 'obj [{{item.ema_pos_2_id}}]' */
+	Ema_Object_Attr_Set(model_id, obj[{{item.ema_pos_2_id}}],
+						"x", COMP_CONTENTS, (double){{item.attr_dir['polyline [1].x']}},
+						"y", COMP_CONTENTS, (double){{item.attr_dir['polyline [1].y']}},
+						EMAC_EOL);
+	
+	/* start promoted attrs */
+	Ema_Object_Prom_Attr_Set(model_id, obj[{{item.ema_obj_id}}],
+							 "Traffic Information", obj[{{OBJ_ATTR_PROS_id}}]);
+	Ema_Object_Attr_Set(model_id, obj[{{item.ema_obj_id}}],
+						"Traffic Information", COMP_PROMOTE, EMAC_DISABLED,
+						"Traffic Information", COMP_CONTENTS_SYMBOL, "None",
+						"Traffic Information", COMP_INTENDED, EMAC_DISABLED,
+						EMAC_EOL);
+	{% endfor %}
+
+	/* assign attrs for object 'obj [1]' */
+	Ema_Object_Attr_Set (model_id, obj [1], 
+		"min x",                COMP_CONTENTS, (double) -180,
+		"min y",                COMP_CONTENTS, (double) 90,
+		"sbar x",               COMP_CONTENTS, (double) 0,
+		"sbar y",               COMP_CONTENTS, (double) 0,
+		"grid step",            COMP_CONTENTS, (double) 15,
+		"resolution",           COMP_CONTENTS, (double) 2.5,
+		"grid style",           COMP_CONTENTS, 2,
+		"grid color",           COMP_CONTENTS, 1082163328,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [2]' */
+	Ema_Object_Attr_Set (model_id, obj [2], 
+		"min x",                COMP_CONTENTS, (double) -180,
+		"min y",                COMP_CONTENTS, (double) 90,
+		"sbar x",               COMP_CONTENTS, (double) 0,
+		"sbar y",               COMP_CONTENTS, (double) 0,
+		"grid step",            COMP_CONTENTS, (double) 15,
+		"resolution",           COMP_CONTENTS, (double) 2.5,
+		"grid style",           COMP_CONTENTS, 2,
+		"grid color",           COMP_CONTENTS, 1082163328,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [4]' */
+	Ema_Object_Attr_Set (model_id, obj [4], 
+		"min x",                COMP_CONTENTS, (double) 0,
+		"min y",                COMP_CONTENTS, (double) 0,
+		"sbar x",               COMP_CONTENTS, (double) 0,
+		"sbar y",               COMP_CONTENTS, (double) 0,
+		"grid step",            COMP_CONTENTS, (double) 12.5,
+		"resolution",           COMP_CONTENTS, (double) 5.21,
+		"grid style",           COMP_CONTENTS, 2,
+		"grid color",           COMP_CONTENTS, 1082163328,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [5]' */
+	Ema_Object_Attr_Set (model_id, obj [5], 
+		"min x",                COMP_CONTENTS, (double) 0,
+		"min y",                COMP_CONTENTS, (double) 0,
+		"sbar x",               COMP_CONTENTS, (double) 0,
+		"sbar y",               COMP_CONTENTS, (double) 0,
+		"grid step",            COMP_CONTENTS, (double) 12.5,
+		"resolution",           COMP_CONTENTS, (double) 5.21,
+		"grid style",           COMP_CONTENTS, 2,
+		"grid color",           COMP_CONTENTS, 1082163328,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [{{obj_count-5}}]' */
+	Ema_Object_Attr_Set (model_id, obj [{{obj_count-5}}], 
+		"elevation",            COMP_CONTENTS, (double) 1e+100,
+		"color",                COMP_CONTENTS, 1090519039,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [{{obj_count-4}}]' */
+	Ema_Object_Attr_Set (model_id, obj [{{obj_count-4}}], 
+		"elevation",            COMP_CONTENTS, (double) 5000,
+		"color",                COMP_CONTENTS, 1073741824,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [{{obj_count-3}}]' */
+	Ema_Object_Attr_Set (model_id, obj [{{obj_count-3}}], 
+		"elevation",            COMP_CONTENTS, (double) 3000,
+		"color",                COMP_CONTENTS, 1086806624,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [{{obj_count-2}}]' */
+	Ema_Object_Attr_Set (model_id, obj [{{obj_count-2}}], 
+		"elevation",            COMP_CONTENTS, (double) 1000,
+		"color",                COMP_CONTENTS, 1073745152,
+		EMAC_EOL);
+
+
+	/* assign attrs for object 'obj [{{obj_count-1}}]' */
+	Ema_Object_Attr_Set (model_id, obj [{{obj_count-1}}], 
+		"elevation",            COMP_CONTENTS, (double) 1,
+		"color",                COMP_CONTENTS, 1079591136,
+		EMAC_EOL);
+
+
+	/* write the model to application-readable form */
+	Ema_Model_Write (model_id, "{{ema_model_name}}");
+
+	return 0;
+	}
+

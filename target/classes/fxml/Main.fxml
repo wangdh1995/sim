@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.geometry.Insets?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171"
+         xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.shforegoer.sim.controller.MainViewCtrl">
+   <children>
+      <BorderPane fx:id="mainPane" prefHeight="800.0" prefWidth="1240.0">
+         <top>
+            <VBox spacing="5.0">
+               <children>
+                  <MenuBar HBox.hgrow="ALWAYS">
+                     <Menu fx:id="fileMenu" mnemonicParsing="false" text="File" visible="false">
+                        <items>
+                           <MenuItem text="New Project" onAction="#newProject"/>
+                           <MenuItem text="Manage Projects" onAction="#manageProject"/>
+                           <MenuItem text="Import Configs" onAction="#importConfig"/>
+                        </items>
+                     </Menu>
+                     <Menu fx:id="helpMenu" mnemonicParsing="false" text="Help" visible="false">
+                        <items>
+                           <MenuItem mnemonicParsing="false" text="About" onAction="#about"/>
+                        </items>
+                     </Menu>
+                  </MenuBar>
+               </children>
+            </VBox>
+         </top>
+         <center>
+            <AnchorPane fx:id="dataMgrAP" prefHeight="200.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+               <BorderPane.margin>
+                  <Insets top="5.0" bottom="5.0" />
+               </BorderPane.margin>
+            </AnchorPane>
+         </center>
+      </BorderPane>
+   </children>
+</fx:root>

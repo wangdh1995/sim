@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SwitchConfig InputCRC32="08F19E9F" OutputCRC32="FFFFFFFF" SwitchLoadPN="ABC" XsdVersion="1002546-002" Version="V2.1.4">
+    <RouteMap>{% for h, v in netConfig.hwRouteMap.entrySet() %}
+        <Hardware Name="{{h}}" >
+            <Routes>{% for t in v %}
+                <Hop DestIP="{{t.destIp}}" Mask="{{t.mask}}" NextHop="{{t.nextHop}}" Metric="{{t.metric}}" />{% endfor %}
+            </Routes>
+        </Hardware>{% endfor %}
+    </RouteMap>
+    <ArpMap>{% for h, v in netConfig.hwArpMap.entrySet() %}
+        <Hardware Name="{{h}}" >
+            <ARPs>{% for t in v %}
+                <ARP IP="{{t.ip}}" PhyAddr="{{t.phyAddr}}" Age="{{t.age}}" />{% endfor %}
+            </ARPs>
+        </Hardware>{% endfor %}
+    </ArpMap>
+    <MacMap>{% for h, v in netConfig.hwMacMap.entrySet() %}
+        <Hardware Name="{{h}}" >
+            <Macs>{% for t in v %}
+                <Mac PhyAddr="{{t.phyAddr}}" EgressPort="{{t.egressPort}}" VlanId="{{t.vlanId}}" />{% endfor %}
+            </Macs>
+        </Hardware>{% endfor %}
+    </MacMap>
+    <MsgLinks>{% for m in netConfig.msgLinkList %}
+        <MsgLink Name="{{m.name}}" Guid="{{m.guid}}" MessageType="{{m.msgType}}" MessageSize="{{m.msgSize}}" TransmissionIntervalMinimum="{{m.transIntervalMin}}" Period="{{m.period}}" QPType="{{m.qpType}}" Priority="{{m.priority}}" >
+            <DestinationEsCollection>{% for d in m.destEsList %}
+                <DestinationEs Name="{{d.name}}">
+                    <RTPath PathName="{{d.pathName}}" MaxPhysJitter="{{d.maxJitter}}" MaxPhysLatency="{{d.maxLatency}}" PhysJitter="{{d.jitter}}" PhysLatency="{{d.latency}}">
+                        <Hops>{% for h in d.hopList %}
+                            <Hop EgressPort="{{h.egressPort}}" IngressPort="{{h.ingressPort}}" SwitchName="{{h.switchName}}"/>{% endfor %}
+                        </Hops>
+                    </RTPath>
+                </DestinationEs>{% endfor %}
+            </DestinationEsCollection>
+        </MsgLink>{% endfor %}
+    </MsgLinks>
+</SwitchConfig>

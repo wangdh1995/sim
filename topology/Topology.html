@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Topology Display</title>
+	<script src="go_2.3.17.js"></script>
+</head>
+<body>
+	<div style="width: 100%; display: flex; justify-content: space-between">
+		<!-- The DIV for the Diagram needs an explicit size or else we won't see anything.
+           This also adds a border to help see the edges of the viewport. -->
+		<div id="myDiagramDiv" style="flex-grow: 1; height: 430px"></div>
+	</div>
+</body>
+<script>
+	var myDiagram;
+	function initTopoView(data) {
+		var topoViewStr = data.topoViewDef;
+		myDiagram = new go.Diagram(
+			'myDiagramDiv',
+			{
+				'commandHandler.archetypeGroupData': { isGroup: true, text: 'Subnet' },
+				'undoManager.isEnabled': true
+			}
+		);
+		myDiagram.nodeTemplate = new go.Node('Spot', {
+			locationSpot: go.Spot.Center,
+			locationObjectName: 'BODY',
+			selectionObjectName: 'BODY'
+		})
+			.bindTwoWay('location', 'loc', go.Point.parse, go.Point.stringify)
+			.add(
+				new go.Picture({
+					name: 'BODY',
+					width: 50,
+					height: 50,
+					portId: '',
+					fromLinkable: true,
+					toLinkable: true,
+					cursor: 'pointer'
+				}).bind('source', 'type', (t) => `images/${t.toLowerCase()}.svg`),
+				new go.Shape({
+					width: 25,
+					height: 25,
+					fill: 'transparent',
+					strokeWidth: 0
+				}),
+				new go.TextBlock({
+					alignment: go.Spot.Bottom,
+					font: '12px Calibri',
+					textAlign: 'center',
+					editable: true,
+					background: '#F5F5F5',
+					width: 55,
+					height: 15
+				}).bindTwoWay('text')
+			);
+		// myDiagram.groupTemplate = new go.Group('Vertical', {
+		// 	locationSpot: go.Spot.Center,
+		// 	padding: 5		// to push the port out
+		// }).add(
+		// 	new go.TextBlock({
+		// 		alignment: go.Spot.Left,
+		// 		font: '12px georgia',
+		// 		editable: true,
+		// 	}).bindTwoWay('text'),
+		// 	new go.Panel('Auto').add(
+		// 			new go.Shape('RoundedRectangle', {
+		// 				strokeDashArray: [2, 6],
+		// 				stroke: '#333',
+		// 				fill: 'rgba(0,0,0,0)',
+		// 			}),
+		// 			new go.Placeholder({ padding: 5 })
+		// 	)
+		// );
+
+		myDiagram.linkTemplate = new go.Link({
+			routing: go.Routing.Normal,
+			fromSpot: go.Spot.AllSides,
+			toSpot: go.Spot.AllSides,
+			relinkableFrom: true,
+			relinkableTo: true,
+		})
+			.add(new go.Shape({ strokeWidth: 1.5, stroke: 'red' }))
+			.add(new go.Shape({ strokeWidth: 0, fill: 'red', scale: 0.7, fromArrow: 'circle' }))
+			.add(new go.Shape({ strokeWidth: 0, fill: 'red', scale: 0.7, toArrow: 'circle' }));
+
+		myDiagram.model = go.Model.fromJson(topoViewStr);
+	}
+
+	function loadData(data) {
+		var noDataMsg = data.noDataMsg;
+		if (noDataMsg != null && noDataMsg != undefined) {
+			document.getElementById("main").innerHTML = noDataMsg;
+		} else {
+			if (data.topoViewDef != undefined) {
+				initTopoView(data);
+			}
+		}
+	}
+
+	window.addEventListener("load", function() {
+		bridge.loaded();
+	});
+
+	/** Test code **/
+	// var data = {"noDataMsg":undefined,"topoViewDef":{"class":"go.GraphLinksModel","nodeDataArray":[{"key":1,"type":"Server","loc":"50 150","text":"AGPM1"},{"key":2,"type":"Server","loc":"50 300","text":"AGPM2"},{"key":3,"type":"Server","loc":"50 450","text":"AGPM3"},{"key":4,"type":"Switch","loc":"200 150","text":"SWITCH1"},{"key":5,"type":"Switch","loc":"200 300","text":"SWITCH2"},{"key":6,"type":"Switch","loc":"200 450","text":"SWITCH3"}],"linkDataArray":[{"from":4,"to":5},{"from":4,"to":1},{"from":5,"to":2},{"from":5,"to":3},{"from":6,"to":5},{"from":6,"to":2},{"from":6,"to":3}]}};
+	// loadData(data);
+</script>
+</html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171"
+         xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.shforegoer.sim.controller.executor.EditFaultInjectCtrl">
+    <children>
+        <VBox>
+            <ScrollPane minHeight="210" maxHeight="300" prefWidth="300">
+                <VBox.margin>
+                    <Insets left="10.0" top="10.0" />
+                </VBox.margin>
+                <VBox>
+                    <HBox spacing="10">
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                        <Label text="Fault Name:" prefWidth="100" prefHeight="30" alignment="CENTER_RIGHT"/>
+                        <TextField fx:id="faultName" prefWidth="150" prefHeight="30" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                        <Label text="Type:" prefWidth="100" prefHeight="30" alignment="CENTER_RIGHT"/>
+                        <ComboBox fx:id="faultType" prefWidth="150.0" prefHeight="30" value="Select">
+                        </ComboBox>
+                    </HBox>
+                    <HBox spacing="10">
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                        <Label text="Hardware:" prefWidth="100" prefHeight="30" alignment="CENTER_RIGHT"/>
+                        <ComboBox fx:id="hardware" prefWidth="150.0" prefHeight="30" value="Select">
+                        </ComboBox>
+                    </HBox>
+                    <HBox spacing="10">
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                        <Label text="Start Time:" prefWidth="100" prefHeight="30" alignment="CENTER_RIGHT"/>
+                        <TextField fx:id="startTime" prefWidth="150" prefHeight="30" promptText="30" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                        <Label text="Status:" prefWidth="100" prefHeight="30" alignment="CENTER_RIGHT"/>
+                        <ComboBox fx:id="status" prefWidth="150.0" prefHeight="30" value="Select">
+                        </ComboBox>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+            <HBox alignment="CENTER_RIGHT">
+                <Button onAction="#clickBtn" prefHeight="28" prefWidth="60" text="确定">
+                    <HBox.margin>
+                        <Insets right="10.0" top="5.0"/>
+                    </HBox.margin>
+                </Button>
+            </HBox>
+        </VBox>
+    </children>
+</fx:root>

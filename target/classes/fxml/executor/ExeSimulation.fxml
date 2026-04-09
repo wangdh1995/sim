@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.ProgressBar?>
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.shforegoer.sim.controller.executor.ExeSimulationViewCtrl">
+    <children>
+        <VBox>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" BorderPane.alignment="CENTER">
+                    <children>
+                        <Label text="仿真时长(秒):">
+                            <HBox.margin>
+                                <Insets top="10.0" left="10.0"/>
+                            </HBox.margin>
+                        </Label>
+                        <TextField fx:id="simDuration" prefHeight="30" prefWidth="80" text="15" alignment="CENTER_LEFT">
+                            <HBox.margin>
+                                <Insets top="10.0"/>
+                            </HBox.margin>
+                        </TextField>
+                        <JFXButton fx:id="startBTN" minWidth="-Infinity" >
+                            <tooltip>
+                                <Tooltip text="开始" />
+                            </tooltip>
+                            <HBox.margin>
+                                <Insets top="10.0" left="10.0"/>
+                            </HBox.margin>
+                        </JFXButton>
+                        <JFXButton fx:id="stopBTN" minWidth="-Infinity" >
+                            <tooltip>
+                                <Tooltip text="结束" />
+                            </tooltip>
+                            <HBox.margin>
+                                <Insets top="10.0" />
+                            </HBox.margin>
+                        </JFXButton>
+                        <JFXButton fx:id="resetBTN" minWidth="-Infinity" >
+                            <tooltip>
+                                <Tooltip text="重置" />
+                            </tooltip>
+                            <HBox.margin>
+                                <Insets top="10.0" />
+                            </HBox.margin>
+                        </JFXButton>
+                        <JFXButton fx:id="faultBTN" minWidth="-Infinity" >
+                            <tooltip>
+                                <Tooltip text="故障注入" />
+                            </tooltip>
+                            <HBox.margin>
+                                <Insets top="10.0" />
+                            </HBox.margin>
+                        </JFXButton>
+                    </children>
+                </HBox>
+                <ProgressBar fx:id="progressBar" prefHeight="20" prefWidth="500" progress="0">
+                    <VBox.margin>
+                        <Insets top="5.0" bottom="5.0" left="10.0" right="10.0"/>
+                    </VBox.margin>
+                </ProgressBar>
+                <TextArea fx:id="simLog" prefHeight="65">
+                    <VBox.margin>
+                        <Insets top="5.0" bottom="10.0" left="10.0" right="10.0"/>
+                    </VBox.margin>
+                </TextArea>
+            </children>
+        </VBox>
+    </children>
+</fx:root>

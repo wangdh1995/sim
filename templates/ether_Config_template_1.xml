@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Config>{% for k in switchList %}
+	<Switch Name="{{k.name}}" HwType="{{k.hwType}}">
+		<ACLConfig>{% for a, b in k.aclMap.entrySet() %}
+			<Group GroupIndex="{{a}}" >{% for x in b %}
+				<Rule RuleID="{{x.ruleId}}" AclType="{{x.aclType}}" Action="{{x.action}}" ProtocolType="{{x.protocolType}}" SrcAny="{{x.srcAny}}" DstAny="{{x.dstAny}}" SrcIPAddr="{{x.srcIpAddr}}" DstIPAddr="{{x.dstIpAddr}}" SrcIPWildcard="{{x.srcIpWildcard}}" DstIPWildcard="{{x.dstIpWildcard}}" SrcPort="{{x.srcPort}}" DstPort="{{x.dstPort}}" SrcMACAddress="{{x.srcMacAddress}}" DstMACAddress="{{x.dstMacAddress}}" SrcMACMask="{{x.srcMacMask}}" DstMACMask="{{x.dstMacMask}}" VLANID="{{x.vlanId}}" />{% endfor %}
+			</Group>{% endfor %}
+		</ACLConfig>
+		<VLANConfig VlanMode="{{k.vlanMode}}" >
+			<VLANSet>{% for v in k.vlanConfig %}
+				<VLAN VLANID="{{v.vlanId}}" Name="{{v.vlanName}}" State="{{v.state}}" MacGroupIDList="{{v.macGroupList}}">{% for p in v.portList %}
+					<PortID>{{p}}</PortID>{% endfor %}
+				</VLAN>{% endfor %}
+			</VLANSet>
+			<MACGroupSet>{% for a, b in k.macGroupMap.entrySet() %}
+				<MACGroup GroupId="{{a}}" >{% for x in b %}
+					<MACMASK Mac="{{x.mac}}" PrefixMask="{{x.prefixMask}}" />{% endfor %}
+				</MACGroup>{% endfor %}
+			</MACGroupSet>
+		</VLANConfig>
+	</Switch>{% endfor %}
+</Config>

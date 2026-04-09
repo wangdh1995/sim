@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF8"?>
+<AppInfo>
+    <Application Name="GSYM.CpuCiMngSrv" Guid="bd5895bf-b5c3-406c-a3c2-97f4baebc88f" Hardware="GSYM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.32.1" MacAddress="02:94:42:88:02:6C">
+    </Application>
+    <Application Name="GSYM.CpuHmBitSrv" Guid="45e55c3f-c6b2-420a-8af6-388f37c2882b" Hardware="GSYM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.32.2" MacAddress="02:94:42:88:02:6C">
+    </Application>
+    <Application Name="GSYM.IcpCiMngSrv" Guid="6d4666ea-275f-4f15-84a4-c34c96b5f79e" Hardware="GSYM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.32.3" MacAddress="02:94:42:88:02:6C">
+    </Application>
+    <Application Name="GSYM.IcpHmBitSrv" Guid="6887eab4-5dac-448c-b64e-119cb66bfba0" Hardware="GSYM" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.32.4" MacAddress="02:94:42:88:02:6C">
+    </Application>
+    <Application Name="GSYM.MsPlatformMonitorSrv" Guid="c9ba0924-b5df-4078-a69e-8086781d5977" Hardware="GSYM" CPU="1" Core="1" PartitionId="5" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.32.5" MacAddress="02:94:42:88:02:6C">
+    </Application>
+    <Application Name="SYMM.DataLoadSrv" Guid="8ebd7cb1-84ba-4588-b848-41e575daa312" Hardware="SYMM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.33.1" MacAddress="02:CC:F3:6C:54:EB">
+    </Application>
+    <Application Name="SYMM.GMPAgentSrv" Guid="17163199-d780-4dd4-b4ba-745139158a13" Hardware="SYMM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.33.2" MacAddress="02:CC:F3:6C:54:EB">
+    </Application>
+    <Application Name="SYMM.ICPDataBaseMngSrv" Guid="b5c6202d-d858-44cf-9909-64c24fa04241" Hardware="SYMM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.33.3" MacAddress="02:CC:F3:6C:54:EB">
+    </Application>
+    <Application Name="SYMM.MSCiMngSrv" Guid="6a6126b3-6a70-4114-83de-1751cbe4b17a" Hardware="SYMM" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.33.4" MacAddress="02:CC:F3:6C:54:EB">
+    </Application>
+    <Application Name="SYMM.MSSecurityMngSrv" Guid="2942d3a7-b506-45cf-a581-981c6298e016" Hardware="SYMM" CPU="1" Core="1" PartitionId="5" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.33.5" MacAddress="02:CC:F3:6C:54:EB">
+    </Application>
+    <Application Name="SYMM.MsTimeMngSrv" Guid="41f5e4cf-3db9-4ac3-944b-b937a4c51126" Hardware="SYMM" CPU="1" Core="1" PartitionId="6" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.33.6" MacAddress="02:CC:F3:6C:54:EB">
+    </Application>
+    <Application Name="MDEM.MDE_FUNCManageSrv" Guid="6b2f14f6-0bf6-4a7b-b569-8ec790282fb6" Hardware="MDEM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.34.1" MacAddress="02:54:BE:9D:81:CB">
+    </Application>
+    <Application Name="MDEM.MdeDatabaseSrv" Guid="d05f3ea2-059e-4f03-9176-782a21ceb600" Hardware="MDEM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.34.2" MacAddress="02:54:BE:9D:81:CB">
+    </Application>
+    <Application Name="MDEM.mdeDataRecordSrv" Guid="81ce5772-e9f8-495f-89c3-d48e88084a6c" Hardware="MDEM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.34.3" MacAddress="02:54:BE:9D:81:CB">
+    </Application>
+    <Application Name="MDEM.mswlRecordSrv" Guid="acb74a5b-047c-41d0-b90a-8f05c2b56208" Hardware="MDEM" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.34.4" MacAddress="02:54:BE:9D:81:CB">
+    </Application>
+    <Application Name="TDEM.TdeComMngSrv" Guid="007807a0-c182-4d20-8f29-969734705cd4" Hardware="TDEM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.35.1" MacAddress="02:07:3A:06:19:52">
+    </Application>
+    <Application Name="TDEM.TdeDatabaseSrv" Guid="b152832a-e890-448a-961d-2cc1cb723d69" Hardware="TDEM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.35.2" MacAddress="02:07:3A:06:19:52">
+    </Application>
+    <Application Name="TDEM.tdeDataRecordSrv" Guid="5cf9a419-9593-4240-a549-81acf6ea86f9" Hardware="TDEM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.35.3" MacAddress="02:07:3A:06:19:52">
+    </Application>
+    <Application Name="VAAD.VmsAgentAppSrv" Guid="4bbb5ad0-b1a2-4c9a-8cef-2a9307e7fac6" Hardware="VAAD" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.36.1" MacAddress="02:65:AF:8D:12:6A">
+    </Application>
+    <Application Name="VBDA.VmsAgentAppSrv" Guid="08b167a5-c2bd-46d7-910d-d31b373623f6" Hardware="VBDA" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.37.1" MacAddress="02:B9:32:3D:E4:B4">
+    </Application>
+    <Application Name="VCAD.VmsAgentAppSrv" Guid="a92c116d-c92c-4edd-8bba-56483fbe481e" Hardware="VCAD" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.38.1" MacAddress="02:11:5F:FA:26:E9">
+    </Application>
+    <Application Name="NACL.ApAtMngSrv" Guid="ebbe0d74-9857-4208-beb8-b98da182eaef" Hardware="NACL" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.39.1" MacAddress="02:C3:83:46:1E:95">
+    </Application>
+    <Application Name="NACL.BingoSrv" Guid="da21e284-73c8-43d5-a8a3-95c322981209" Hardware="NACL" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.39.2" MacAddress="02:C3:83:46:1E:95">
+    </Application>
+    <Application Name="NACL.FastClimbDispSrv" Guid="b0ef5d7e-338a-4e34-a64e-5f85ba7adac3" Hardware="NACL" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.39.3" MacAddress="02:C3:83:46:1E:95">
+    </Application>
+    <Application Name="NACL.NavCtrlSrv" Guid="ac46f452-e550-4fc2-bd62-4d73b5bcda3d" Hardware="NACL" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.39.4" MacAddress="02:C3:83:46:1E:95">
+    </Application>
+    <Application Name="NACL.NavEventWatchSrv" Guid="d19e7503-8926-4ef8-82ed-ecc147675f77" Hardware="NACL" CPU="1" Core="1" PartitionId="5" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.39.5" MacAddress="02:C3:83:46:1E:95">
+    </Application>
+    <Application Name="NACL.NavSrcMngSrv" Guid="d1b39f5e-97b1-403f-a426-8b54c4a06671" Hardware="NACL" CPU="1" Core="1" PartitionId="6" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.39.6" MacAddress="02:C3:83:46:1E:95">
+    </Application>
+    <Application Name="NACL.NavWarnSrv" Guid="af707d26-d354-4351-ba22-c6684a4414b2" Hardware="NACL" CPU="1" Core="1" PartitionId="7" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.39.7" MacAddress="02:C3:83:46:1E:95">
+    </Application>
+    <Application Name="NACL.PUManageSrv" Guid="bac5a7ee-2a04-4fd4-a75a-b1d2523d0235" Hardware="NACL" CPU="1" Core="1" PartitionId="8" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.39.8" MacAddress="02:C3:83:46:1E:95">
+    </Application>
+    <Application Name="NACR.ApAtMngSrv" Guid="e8e1ef7d-c5ca-4b99-80e2-19c1e1e70dca" Hardware="NACR" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.40.1" MacAddress="02:29:53:77:55:10">
+    </Application>
+    <Application Name="NACR.BingoSrv" Guid="60b00fde-f61e-4651-87b0-5d9f42d8952f" Hardware="NACR" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.40.2" MacAddress="02:29:53:77:55:10">
+    </Application>
+    <Application Name="NACR.FastClimbDispSrv" Guid="2fb2cae1-4839-42d2-a5e6-82425a401e10" Hardware="NACR" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.40.3" MacAddress="02:29:53:77:55:10">
+    </Application>
+    <Application Name="NACR.NavCtrlSrv" Guid="e8c2fc77-515f-4f73-b788-8416e56c29b5" Hardware="NACR" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.40.4" MacAddress="02:29:53:77:55:10">
+    </Application>
+    <Application Name="NACR.NavEventWatchSrv" Guid="8df8e780-d493-4c3e-b91c-a8151076c15e" Hardware="NACR" CPU="1" Core="1" PartitionId="5" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.40.5" MacAddress="02:29:53:77:55:10">
+    </Application>
+    <Application Name="NACR.NavSrcMngSrv" Guid="577c91cd-76b5-42f7-b555-435e391af735" Hardware="NACR" CPU="1" Core="1" PartitionId="6" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.40.6" MacAddress="02:29:53:77:55:10">
+    </Application>
+    <Application Name="NACR.NavWarnSrv" Guid="b48bfb5e-f9ea-4564-9845-fa36cf88b3ca" Hardware="NACR" CPU="1" Core="1" PartitionId="7" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.40.7" MacAddress="02:29:53:77:55:10">
+    </Application>
+    <Application Name="NACR.PUManageSrv" Guid="170501f9-c994-484c-a488-f908e54dae78" Hardware="NACR" CPU="1" Core="1" PartitionId="8" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.40.8" MacAddress="02:29:53:77:55:10">
+    </Application>
+    <Application Name="TMMM.eofStatusReportSrv" Guid="3362941f-8bfe-47ef-8a6e-d475aa54d3f5" Hardware="TMMM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.41.1" MacAddress="02:90:90:9A:51:D8">
+    </Application>
+    <Application Name="TMMM.mainPlantSrv" Guid="2d406bed-1bf4-40de-8590-111a1be5d976" Hardware="TMMM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.41.2" MacAddress="02:90:90:9A:51:D8">
+    </Application>
+    <Application Name="TMMM.tmmmMainModeSrv" Guid="58ffd196-4f21-410c-957c-cb50552dea18" Hardware="TMMM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.41.3" MacAddress="02:90:90:9A:51:D8">
+    </Application>
+    <Application Name="TRPM.trpSrv" Guid="ffd8c85a-5aa0-43f3-a06a-882361214501" Hardware="TRPM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.42.1" MacAddress="02:E9:2B:95:0F:2C">
+    </Application>
+    <Application Name="APHM.AphmSrv" Guid="26090b14-01a6-4dce-9cb8-61dd781cd98b" Hardware="APHM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.43.1" MacAddress="02:54:41:F4:A3:5E">
+        <TxPort Name="po_pubAvHmc" Guid="152aeaea-2cb0-4200-a2a6-fb1b06cdca6d" Direction="Source" PortId="1570" GID="1" QueueLength="100" BufType="ONE_BUF_TYPE" ConnectType="RELIBLE" RefreshPeriod="40000">
+            <Message Name="pubAvHmc" Guid="2bd711e2-639d-4d08-9346-6898d2c125ec" MessageType="RDMA" MessageSize="4108" TransmissionIntervalMinimum="40000" Reliability="1" Period="40000" QPType="UD" QPN="2" Priority="1" SendType="Unicast">
+                <RxPort Name="" Guid="b397c83e-e97f-4699-90c0-3e8b96932ec4" AppName="MPHL.HealthDataMngSrv" Direction="Destination" Hardware="MPHL" MacAddress="02:11:74:F9:27:9E" CPU="1" Core="1" GID="1" IpAddress="10.1.44.1" PartitionId="1" PortId="1570" QPN="" QueueLength="100" BufType="ONE_BUF_TYPE" ConnectType="RELIBLE" RecvMode="INTERUPT" RefreshPeriod="40000" />
+                <RxPort Name="" Guid="c0e93c20-5371-4bd1-b63d-9e535be2ba42" AppName="MPHR.HealthDataMngSrv" Direction="Destination" Hardware="MPHR" MacAddress="02:70:2D:D9:31:D9" CPU="1" Core="1" GID="1" IpAddress="10.1.45.1" PartitionId="1" PortId="1570" QPN="" QueueLength="100" BufType="ONE_BUF_TYPE" ConnectType="RELIBLE" RecvMode="INTERUPT" RefreshPeriod="40000" />
+            </Message>
+        </TxPort>
+    </Application>
+    <Application Name="MPHL.HealthDataMngSrv" Guid="74d611de-6b81-4c4b-9b6a-dc410e9c7485" Hardware="MPHL" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.44.1" MacAddress="02:11:74:F9:27:9E">
+    </Application>
+    <Application Name="MPHL.IcawsSrv" Guid="877b1e09-7fb7-462f-9d65-852dcfcb6dec" Hardware="MPHL" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.44.2" MacAddress="02:11:74:F9:27:9E">
+    </Application>
+    <Application Name="MPHL.MSStateMonitorSrv" Guid="3601727f-c625-40be-8df5-89f8dc528064" Hardware="MPHL" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.44.3" MacAddress="02:11:74:F9:27:9E">
+    </Application>
+    <Application Name="MPHL.MsFaultWarnSrv" Guid="a0ce14d1-796b-4feb-a4e0-65e01ff46d0b" Hardware="MPHL" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.44.4" MacAddress="02:11:74:F9:27:9E">
+    </Application>
+    <Application Name="MPHR.HealthDataMngSrv" Guid="ef834c4a-bbbf-42d0-8086-46c80e210b23" Hardware="MPHR" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.45.1" MacAddress="02:70:2D:D9:31:D9">
+    </Application>
+    <Application Name="MPHR.IcawsSrv" Guid="7fd813b1-d2e8-4cb5-bc3d-c4bb927e5a80" Hardware="MPHR" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.45.2" MacAddress="02:70:2D:D9:31:D9">
+    </Application>
+    <Application Name="MPHR.MSStateMonitorSrv" Guid="dd70620e-9ed2-4d77-b66f-2060dd16cd8f" Hardware="MPHR" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.45.3" MacAddress="02:70:2D:D9:31:D9">
+    </Application>
+    <Application Name="MPHR.MsFaultWarnSrv" Guid="a0af5570-6f26-47e0-8b00-a246d9bbd240" Hardware="MPHR" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.45.4" MacAddress="02:70:2D:D9:31:D9">
+    </Application>
+    <Application Name="CLCM.CLSGenFcnMngSrv" Guid="29ae10c6-6944-46e4-b28c-528298293f49" Hardware="CLCM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.46.1" MacAddress="02:2F:08:45:37:2F">
+    </Application>
+    <Application Name="CLCM.CockpitLightCtrlSrv" Guid="da4ad063-b6d8-46ac-af69-27fb7c2d6487" Hardware="CLCM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.46.2" MacAddress="02:2F:08:45:37:2F">
+    </Application>
+    <Application Name="DCLM.HOTASCtrlSrv" Guid="c9fe9e0a-63c1-402a-a0fc-60eb405d1626" Hardware="DCLM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.47.1" MacAddress="02:AD:B4:FE:02:DC">
+    </Application>
+    <Application Name="DCLM.IcawsSrv" Guid="7a397525-68b4-4480-9ed7-191024197d80" Hardware="DCLM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.47.2" MacAddress="02:AD:B4:FE:02:DC">
+    </Application>
+    <Application Name="DCLM.MSPowerOnOffSrv" Guid="399ffa83-4fee-41bd-b6f8-e1cbb06b0d8b" Hardware="DCLM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.47.3" MacAddress="02:AD:B4:FE:02:DC">
+    </Application>
+    <Application Name="DCLM.MasterLoadingSrv" Guid="83ebeb3d-5b71-48d4-a73a-dd6843b44213" Hardware="DCLM" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.47.4" MacAddress="02:AD:B4:FE:02:DC">
+    </Application>
+    <Application Name="DCLM.MsTimeMngSrv" Guid="e5d7eaef-c239-4b34-b897-42ca249d03e3" Hardware="DCLM" CPU="1" Core="1" PartitionId="5" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.47.5" MacAddress="02:AD:B4:FE:02:DC">
+    </Application>
+    <Application Name="DCRM.HOTASCtrlSrv" Guid="fca74951-2801-4d8f-9daa-5a145179f712" Hardware="DCRM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.48.1" MacAddress="02:65:7E:A8:48:AC">
+    </Application>
+    <Application Name="DCRM.MSPowerOnOffSrv" Guid="5932d138-ee96-49a3-97ff-af7c0c3ec019" Hardware="DCRM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.48.2" MacAddress="02:65:7E:A8:48:AC">
+    </Application>
+    <Application Name="DCRM.MsTimeMngSrv" Guid="ef5fa1f6-77ef-435c-9793-49b8b6bbec31" Hardware="DCRM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.48.3" MacAddress="02:65:7E:A8:48:AC">
+    </Application>
+    <Application Name="DMCM.CMFDBrightCtrlSrv" Guid="9eaf6983-93f3-43db-b22e-3459c80aeb68" Hardware="DMCM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.49.1" MacAddress="02:55:DB:96:07:15">
+    </Application>
+    <Application Name="DMCM.CMFDUtilFuncMngSrv" Guid="d55bac80-071b-41db-aa58-fd3f89145a90" Hardware="DMCM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.49.2" MacAddress="02:55:DB:96:07:15">
+    </Application>
+    <Application Name="CNAM.Acu422BusAgentSrv" Guid="2d96adeb-80b2-47c2-a33a-bd960b33820e" Hardware="CNAM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.50.1" MacAddress="02:39:83:57:0A:3C">
+    </Application>
+    <Application Name="CNAM.audCnamSrv" Guid="e58eb47a-472d-4cc6-88a0-8cc1bf4014aa" Hardware="CNAM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.50.2" MacAddress="02:39:83:57:0A:3C">
+    </Application>
+    <Application Name="CNAM.pubAcuSrv" Guid="9a24287b-f1c7-4702-80d2-9878c8dd9900" Hardware="CNAM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.50.3" MacAddress="02:39:83:57:0A:3C">
+    </Application>
+    <Application Name="CNAM.uvmCnamSrv" Guid="9769f18e-09de-4cb9-b2ea-34f2f1bf16fd" Hardware="CNAM" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.50.4" MacAddress="02:39:83:57:0A:3C">
+    </Application>
+    <Application Name="CNLA.jidsLinkCnlaSrv" Guid="9a4ef3e7-10a2-4171-8bf3-a0e1c6632b75" Hardware="CNLA" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.51.1" MacAddress="02:3E:E1:1A:03:8C">
+    </Application>
+    <Application Name="CNLA.pubCnlaSrv" Guid="bd995a1d-15a7-49a5-aa1c-1f4ddf104775" Hardware="CNLA" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.51.2" MacAddress="02:3E:E1:1A:03:8C">
+    </Application>
+    <Application Name="CNRM.CNIReserveSrv" Guid="b4a8f3db-1187-4d8e-86dd-b3d376b71c91" Hardware="CNRM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.1" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.altCnrmSrv" Guid="3ff69ad9-dd05-408d-9466-9ee748a10e24" Hardware="CNRM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.2" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.atcCnrmSrv" Guid="175b4040-db29-479d-86a1-786262bfd47a" Hardware="CNRM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.3" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.audCnrmSrv" Guid="3cc96150-1e0f-4178-93b3-a2438833ba3e" Hardware="CNRM" CPU="1" Core="1" PartitionId="4" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.4" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.bdCnrmSrv" Guid="4f7ba681-7c66-48ef-813c-c025d80948d3" Hardware="CNRM" CPU="1" Core="1" PartitionId="5" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.5" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.dmepCnrmSrv" Guid="11568894-40ea-438d-8fbf-db5a914c1c07" Hardware="CNRM" CPU="1" Core="1" PartitionId="6" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.6" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.ilsCnrmSrv" Guid="f60b8691-b886-437f-841e-a330b6f3e167" Hardware="CNRM" CPU="1" Core="1" PartitionId="7" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.7" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.jidsCnrmSrv" Guid="65e49d6b-a519-4566-ae23-6d2f633fdc40" Hardware="CNRM" CPU="1" Core="1" PartitionId="8" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.8" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.mlsCnrmSrv" Guid="8788a6fe-224b-4868-a8a4-5935d14f0c55" Hardware="CNRM" CPU="1" Core="1" PartitionId="9" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.9" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.pubRcmSrv" Guid="dd3ce7b8-c625-4099-8030-5b90a9b89c47" Hardware="CNRM" CPU="1" Core="1" PartitionId="10" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.10" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.rescueCnrmSrv" Guid="e940e2e1-adca-4e63-9c8e-4f78ecc7ad77" Hardware="CNRM" CPU="1" Core="1" PartitionId="11" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.11" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.tacanCnrmSrv" Guid="1fd097c4-a0e7-4549-9cbc-de1289897fdf" Hardware="CNRM" CPU="1" Core="1" PartitionId="12" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.12" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.uvbCnrmSrv" Guid="4bdf45be-0fb2-4e5a-b831-195535081cb8" Hardware="CNRM" CPU="1" Core="1" PartitionId="13" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.13" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.uvmCnamSrv" Guid="50cfe093-090b-4d1f-a4db-dbf1673c7264" Hardware="CNRM" CPU="1" Core="1" PartitionId="14" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.14" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="CNRM.uvmCnrmSrv" Guid="5798f775-da97-4e5e-bd39-f8a30f014d98" Hardware="CNRM" CPU="1" Core="1" PartitionId="15" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.52.15" MacAddress="02:55:D7:83:9F:84">
+    </Application>
+    <Application Name="DASM.DASEtWarning_Srv" Guid="205feba2-18c6-4c25-832c-faae58e14771" Hardware="DASM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.53.1" MacAddress="02:AF:A9:AF:5E:9E">
+    </Application>
+    <Application Name="EWSM.EWService_EWSMSrv" Guid="9d8ae13f-59c0-4ca7-bf99-993c725f4e5d" Hardware="EWSM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.54.1" MacAddress="02:AB:10:5E:AD:AE">
+    </Application>
+    <Application Name="FASM.FasmAlignPoseCalcSrv" Guid="0a1ed86d-68a9-4221-a124-ed77c944ed84" Hardware="FASM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.55.1" MacAddress="02:09:0F:9E:EF:82">
+    </Application>
+    <Application Name="FASM.FasmLoadSrv" Guid="b4e14e00-9e45-4266-9cd1-87319838123a" Hardware="FASM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.55.2" MacAddress="02:09:0F:9E:EF:82">
+    </Application>
+    <Application Name="FASM.FasmMaintainSrv" Guid="2f4bc66f-dd04-4db0-b4e8-2135050b8b68" Hardware="FASM" CPU="1" Core="1" PartitionId="3" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.55.3" MacAddress="02:09:0F:9E:EF:82">
+    </Application>
+    <Application Name="IRRM.EostSysCtrlSrv" Guid="c307700d-2abb-4d8c-b97a-695171c90dc4" Hardware="IRRM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.56.1" MacAddress="02:39:E4:1E:AB:F1">
+    </Application>
+    <Application Name="SRMM.RDIS_RdFrmTaskMgSrv" Guid="79bf3c1e-8acf-49b3-a491-270f153cf5bb" Hardware="SRMM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.57.1" MacAddress="02:38:AF:8F:B9:9E">
+    </Application>
+    <Application Name="SRMM.SensorSysParasMngSrv" Guid="3dd91b43-3d6a-495f-9bf6-6ca6c6c6edb6" Hardware="SRMM" CPU="1" Core="1" PartitionId="2" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.57.2" MacAddress="02:38:AF:8F:B9:9E">
+    </Application>
+    <Application Name="NAFM.NAFMSrv" Guid="f0d44aa2-f58b-47b6-8bbc-453f98c5d20d" Hardware="NAFM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.58.1" MacAddress="02:15:0D:09:D5:F0">
+    </Application>
+    <Application Name="TGFA.AaTgtListMngSrv" Guid="2f876453-dd7d-4038-b810-f677f09b4a34" Hardware="TGFA" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.59.1" MacAddress="02:50:07:E3:F6:31">
+    </Application>
+    <Application Name="SMSM.SmsSystemManageSrv" Guid="6169b7c2-3b17-4c27-83cd-e10eadc2f91e" Hardware="SMSM" CPU="1" Core="1" PartitionId="1" ComputeTime="3" RequiredMemorySize="" IpAddress="10.1.60.1" MacAddress="02:22:71:C4:0D:FA">
+    </Application>
+</AppInfo>

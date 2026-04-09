@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.control.ComboBox?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.172-ea" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.shforegoer.sim.controller.EndSystemConfigCtrl">
+    <children>
+        <VBox>
+            <ScrollPane prefHeight="500" prefWidth="550">
+                <VBox.margin>
+                    <Insets left="10.0" top="10.0" />
+                </VBox.margin>
+                <GridPane hgap="10.0" vgap="10.0">
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="10.0" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                    </rowConstraints>
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" maxWidth="150.0" minWidth="50.0" prefWidth="130.0" />
+                        <ColumnConstraints minWidth="50.0" prefWidth="120.0" />
+                        <ColumnConstraints halignment="RIGHT" maxWidth="120.0" minWidth="50.0" prefWidth="130.0" />
+                        <ColumnConstraints minWidth="50.0" prefWidth="120.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="设备状态:" GridPane.rowIndex="1" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <ComboBox fx:id="status" prefWidth="120.0" prefHeight="30" value="Select">
+                                </ComboBox>
+                            </children>
+                        </HBox>
+                        <Label text="RDMA:" GridPane.rowIndex="2" />
+                        <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+                        <Label text="SQ队列长度(任务数):" GridPane.rowIndex="3" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="maxSQwqe" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="RQ队列长度(任务数):" GridPane.rowIndex="4" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="maxRQwqe" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="CQ队列长度(任务数):" GridPane.rowIndex="5" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="5">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="maxCQwqe" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <Label text="NIC队列参数:" GridPane.rowIndex="6" />
+                        <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="6" />
+                        <Label text="队列0的长度(帧个数):" GridPane.rowIndex="7" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                            <children>
+                                <TextField fx:id="depth0" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="最大带宽:" GridPane.columnIndex="2" GridPane.rowIndex="7" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="7">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="maxbandwidth0" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="队列1的长度(帧个数):" GridPane.rowIndex="8" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                            <children>
+                                <TextField fx:id="depth1" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="最大带宽:" GridPane.columnIndex="2" GridPane.rowIndex="8" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="8">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="maxbandwidth1" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="队列3的长度(帧个数):" GridPane.rowIndex="9" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="9">
+                            <children>
+                                <TextField fx:id="depth3" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="最大带宽:" GridPane.columnIndex="2" GridPane.rowIndex="9" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="9">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="maxbandwidth3" prefHeight="30" promptText="1000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <Label text="优先级管理:" GridPane.rowIndex="10" />
+                        <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="10" />
+                        <Label text="优先级映射(4级->8级):" GridPane.rowIndex="11" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="11">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="priority" prefHeight="30" promptText="00112233" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <Label text="交换模块设置:" GridPane.rowIndex="12" />
+                        <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="12" />
+                        <Label text="丢弃策略:" GridPane.rowIndex="13" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="13">
+                            <children>
+                                <ComboBox fx:id="congestDrop" prefWidth="120.0" prefHeight="30" value="Select">
+                                </ComboBox>
+                            </children>
+                        </HBox>
+                        <Label text="优先级仲裁:" GridPane.columnIndex="2" GridPane.rowIndex="13" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="13">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <ComboBox fx:id="arbiterPrio" prefWidth="110.0" prefHeight="30" value="Select">
+                                </ComboBox>
+                            </children>
+                        </HBox>
+
+                        <Label text="端口绑定:" GridPane.rowIndex="14" />
+                        <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="14" />
+                        <Label text="策略:" GridPane.rowIndex="15" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="15">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <ComboBox fx:id="mode" prefWidth="120.0" prefHeight="30" value="Select">
+                                </ComboBox>
+                            </children>
+                        </HBox>
+
+                        <Label text="流量控制:" GridPane.rowIndex="16" />
+                        <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="16" />
+                        <Label text="LFC状态:" GridPane.rowIndex="17" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="17">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <ComboBox fx:id="lfc" prefWidth="120.0" prefHeight="30" value="Select">
+                                </ComboBox>
+                            </children>
+                        </HBox>
+                        <Label text="LFC上界:" GridPane.rowIndex="18" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="18">
+                            <children>
+                                <TextField fx:id="lfcThh" prefHeight="30" promptText="0.7" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="LFC下界:" GridPane.columnIndex="2" GridPane.rowIndex="18" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="18">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="lfcThl" prefHeight="30" promptText="0.2" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="PFC类型:" GridPane.rowIndex="19" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="19">
+                            <children>
+                                <ComboBox fx:id="pfcType" prefWidth="120.0" prefHeight="30" value="Select">
+                                </ComboBox>
+                            </children>
+                        </HBox>
+                        <Label text="PFC:" GridPane.columnIndex="2" GridPane.rowIndex="19" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="19">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="pfc" prefHeight="30" promptText="0000" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="优先级0的PFC上界:" GridPane.rowIndex="20" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="20">
+                            <children>
+                                <TextField fx:id="pfcThh0" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="优先级0的PFC下界:" GridPane.columnIndex="2" GridPane.rowIndex="20" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="20">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="pfcThl0" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="优先级1的PFC上界:" GridPane.rowIndex="21" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="21">
+                            <children>
+                                <TextField fx:id="pfcThh1" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="优先级1的PFC下界:" GridPane.columnIndex="2" GridPane.rowIndex="21" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="21">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="pfcThl1" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="优先级2的PFC上界:" GridPane.rowIndex="22" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="22">
+                            <children>
+                                <TextField fx:id="pfcThh2" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="优先级2的PFC下界:" GridPane.columnIndex="2" GridPane.rowIndex="22" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="22">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="pfcThl2" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="优先级3的PFC上界:" GridPane.rowIndex="23" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="23">
+                            <children>
+                                <TextField fx:id="pfcThh3" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="优先级3的PFC下界:" GridPane.columnIndex="2" GridPane.rowIndex="23" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="23">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="pfcThl3" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <Label text="PTP时钟:" GridPane.rowIndex="24" />
+                        <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="24" />
+                        <Label text="模式:" GridPane.rowIndex="25" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="25">
+                            <children>
+                                <ComboBox fx:id="ptpMode" prefWidth="120.0" prefHeight="30" value="Select">
+                                </ComboBox>
+                            </children>
+                        </HBox>
+                        <!--<Label text="IP:" GridPane.rowIndex="26" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="26">
+                            <children>
+                                <TextField fx:id="ptpIP" prefHeight="30" promptText="xxx.xxx.xxx.xxx" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="Port:" GridPane.columnIndex="2" GridPane.rowIndex="26" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="26">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="ptpPort" prefHeight="30" promptText="320" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>-->
+                        <Label text="周期(ms):" GridPane.rowIndex="26" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="26">
+                            <children>
+                                <TextField fx:id="ptpPeriod" prefHeight="30" promptText="100" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="精度(ms):" GridPane.columnIndex="2" GridPane.rowIndex="26" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="26">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="ptpAccuracy" prefHeight="30" promptText="1" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="PCIE:" GridPane.rowIndex="27" />
+                        <Separator prefWidth="200.0" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="27" />
+                        <Label text="周期(us):" GridPane.rowIndex="28" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="28">
+                            <children>
+                                <TextField fx:id="pciePeriod" prefHeight="30" promptText="0" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label text="队列深度(帧个数):" GridPane.columnIndex="2" GridPane.rowIndex="28" />
+                        <HBox alignment="CENTER_LEFT" GridPane.columnIndex="3" GridPane.rowIndex="28">
+                            <GridPane.margin>
+                                <Insets right="10.0" />
+                            </GridPane.margin>
+                            <children>
+                                <TextField fx:id="pcieDepth" prefHeight="30" promptText="1" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Text GridPane.rowIndex="29"/>
+                    </children>
+                </GridPane>
+            </ScrollPane>
+            <HBox alignment="CENTER_RIGHT">
+                <Button onAction="#clickBtn" prefHeight="28" prefWidth="60" text="确定">
+                    <HBox.margin>
+                        <Insets right="10.0" top="5.0"/>
+                    </HBox.margin>
+                </Button>
+            </HBox>
+        </VBox>
+    </children>
+</fx:root>

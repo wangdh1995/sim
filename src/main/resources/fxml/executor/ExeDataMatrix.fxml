@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.shforegoer.sim.controller.executor.ExeDataMatrixViewCtrl">
+    <children>
+        <BorderPane fx:id="flexBP" minWidth="500.0">
+            <center>
+                <SplitPane fx:id="resultSP" dividerPositions="0.5" orientation="VERTICAL">
+                    <items>
+                        <AnchorPane fx:id="dataViewAP" prefWidth="800.0" />
+                        <AnchorPane fx:id="browserAP" minWidth="-Infinity" prefHeight="200.0" prefWidth="400.0" />
+                    </items>
+                </SplitPane>
+            </center>
+        </BorderPane>
+    </children>
+</fx:root>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+
+<?import org.controlsfx.control.PropertySheet?>
+<?import javafx.scene.control.TitledPane?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.shforegoer.sim.controller.DataMatrixViewCtrl">
+    <children>
+        <BorderPane fx:id="flexBP" minHeight="500.0" minWidth="500.0">
+            <center>
+                <SplitPane fx:id="mainSP" dividerPositions="0.725" BorderPane.alignment="CENTER">
+                    <items>
+                        <SplitPane fx:id="resultSP" dividerPositions="0.5" orientation="VERTICAL">
+                            <items>
+                                <AnchorPane fx:id="dataViewAP" prefHeight="200.0" prefWidth="800.0" />
+                                <TitledPane fx:id="subResultTP" minHeight="200.0" prefWidth="800.0"/>
+                            </items>
+                        </SplitPane>
+                        <PropertySheet fx:id="itemAttrPS" modeSwitcherVisible="false" maxWidth="350.0"/>
+                    </items>
+                </SplitPane>
+            </center>
+        </BorderPane>
+    </children>
+</fx:root>

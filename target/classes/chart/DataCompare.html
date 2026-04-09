@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Virtual Link Path End To End Delay Analysis</title>
+<script src="echarts.js"></script>
+<script src="jQuery-3.3.1.js"></script>
+<script src="semantic.min.js"></script>
+<link rel="stylesheet" type="text/css" href="semantic.min.css">
+<!-- <script src="dark.js"></script> -->
+<script type="text/javascript">
+
+	var test_data = {};
+	
+	var lineView;
+		
+	function initLineView(data) {
+		var dataSeries = new Array();
+		var xAxis = new Array();
+		$.each(data.lvData, function(i, item) {
+			let line = {
+				name : item.dataName,
+				type : 'line',
+				smooth:true,
+				data : item.times,
+				animationThreshold:1000,
+				label: {
+					
+				}
+			};
+			if (dataSeries.length == 0) {
+				for (var j=0; j<item.times.length;j++) {
+					xAxis.push(j);
+				}
+			}
+			dataSeries.push(line);
+		});
+		lineView = echarts.init(document.getElementById('main'));
+		var option = {
+			title : {
+				text : data.title,
+				textStyle : {
+					fontSize : 15
+				}
+			},
+			tooltip : {
+				trigger : 'axis',
+                formatter: function (params) {
+					var tooltip = '';
+					<!-- var key = ''; -->
+					$.each(params, function(i, param) {
+						if (tooltip == '') {
+							tooltip = data.details[param.dataIndex] + '<br/>';
+						}
+						tooltip = tooltip + param.seriesName + ": " + param.value + "<br/>";
+					});
+                	//String key = data.details[params.dataIndex];
+                	return tooltip;
+                }
+			  //  formatter: "Temperature : <br/>{a}: {b}, {c},{d}"
+			},
+			legend : {
+			//data:lineViewDef.times
+			},
+			toolbox : {
+				feature : {
+					dataZoom: {
+                        yAxisIndex: 'none'
+                    },
+					/* magicType : {
+						type : [ 'line', 'bar' ]
+					}, */
+					saveAsImage : {
+						type : 'png',
+						show : true,
+						title : '保存'
+					}
+				}
+			},
+			xAxis : {
+				type : 'category',
+				boundaryGap : false,
+				data : xAxis
+			},
+			yAxis : {
+				type : 'value'
+			},
+			dataZoom : [ {
+				type : 'slider'
+
+			}, {
+				type : 'inside'
+			} ],
+			series : dataSeries
+		};
+		lineView.setOption(option);
+		lineView.on('click', function(params) {
+			//alert(params);
+			//console.log(params);
+			bridge.handleClick(params.name);
+		});
+	}
+
+	function loadData(data) {
+		$("#container").html("");
+		$("#container")
+				.html(
+						"<div id='main' style='width: 70%; height: 95vh; float: left'></div>");
+		$("#main").width("100%");
+		initLineView(data);
+	}
+
+	window.addEventListener("click", function() {
+	//	test.hideCM();
+	});
+
+	window.addEventListener('resize', function() {
+		if (hasLineView() >= 0) {
+			lineView.resize();
+		}
+	});
+
+	window.addEventListener("load", function() {
+		bridge.htmlLoaded();
+	});
+	
+	function hasLineView() {
+		var result = lineView != null && lineView !== undefined
+				&& !lineView.isDisposed();
+		if (result) {
+			return lineView.getOption().series.length;
+		}
+		return -1;
+	}
+
+	function getImageUrls() {
+		var results = new Array();
+		if (hasLineView() >= 0) {
+			results.push($("#main").find("canvas")[0].toDataURL("image/png",
+					1.0));
+		}
+		/* 	console.log(results.length);
+			console.log(results[0]);
+			console.log(results[1]); */
+		return results;
+	}
+
+	function showView(type) {
+		loadData(test_data);
+	}
+	
+</script>
+</head>
+<body style="">
+	<!-- <button onclick="hidePieView()">hide or show</button>
+	<button onclick="showView('line')">show line view</button>
+	<button onclick="showView('bar')">show bar view</button>
+	<button onclick="getImageUrls()">generate image url</button>
+	<button onclick="viewData()">view data</button>
+	<button onclick="showSnatData(true)">Show Snat data</button>
+	<button onclick="showSnatData(false)">Hide Snat data</button>
+	<div class="ui fluid container" id="dataViewer"></div> -->
+	<div id="container" style="width: 100%; height: 95vh;">
+		<div id="main" style="width: 100%; height: 95vh; float: left"></div>
+	</div>
+</body>
+</html>

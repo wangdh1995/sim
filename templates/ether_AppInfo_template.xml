@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF8"?>
+<AppInfo>{% for k in appList %}
+    <Application Name="{{k.name}}" Guid="{{k.guid}}" Hardware="{{k.hardware}}" CPU="{{k.cpu}}" Core="{{k.core}}" PartitionId="{{k.partitionId}}" ComputeTime="3" RequiredMemorySize="{{k.memorySize}}" IpAddress="{{k.ipAddress}}" MacAddress="{{k.macAddress}}">{% for p in k.txPortList %}
+        <TxPort Name="{{p.name}}" Guid="{{p.guid}}" Direction="{{p.direction}}" PortId="{{p.portId}}" GID="1" QueueLength="100" BufType="ONE_BUF_TYPE" ConnectType="RELIBLE" RefreshPeriod="{{p.refreshPeriod}}">{% for v in p.msgList %}
+            <Message Name="{{v.name}}" Guid="{{v.guid}}" MessageType="{{v.msgType}}" MessageSize="{{v.msgSize}}" TransmissionIntervalMinimum="{{v.transIntervalMin}}" Reliability="1" Period="{{v.period}}" QPType="{{v.qpType}}" QPN="{{v.qpn}}" Priority="{{v.priority}}" SendType="{{v.sendType}}">{% for r in v.destList %}
+                <RxPort Name="{{r.name}}" Guid="{{r.guid}}" AppName="{{r.destApp}}" Direction="Destination" Hardware="{{r.destEsName}}" MacAddress="{{r.destMac}}" CPU="{{r.destCpu}}" Core="{{r.destCore}}" GID="1" IpAddress="{{r.destIp}}" PartitionId="{{r.destPartition}}" PortId="{{r.destPortId}}" QPN="{{r.destQpn}}" QueueLength="100" BufType="ONE_BUF_TYPE" ConnectType="RELIBLE" RecvMode="INTERUPT" RefreshPeriod="{{r.refreshPeriod}}" />{% endfor %}
+            </Message>{% endfor %}
+        </TxPort>{% endfor %}
+    </Application>{% endfor %}
+</AppInfo>

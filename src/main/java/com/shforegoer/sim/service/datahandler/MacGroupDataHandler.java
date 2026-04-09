@@ -1,0 +1,80 @@
+package com.shforegoer.sim.service.datahandler;
+
+import com.shforegoer.sim.controller.EditPopWindowCtrl;
+import com.shforegoer.sim.model.*;
+import com.shforegoer.sim.service.EntityDataManageService;
+import com.shforegoer.sim.utils.CommonToolUtil;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.scene.Node;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.VBox;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+public class MacGroupDataHandler implements PopWindowHandler {
+
+    private static String parent_key = "hardwareId";
+
+    private EntityDataManageService entityDataManageService = new EntityDataManageService();
+
+    @Override
+    public List<Node> initWindowContent(EditPopWindowCtrl editWindowCtrl, SimDataHier parent, VBox contentVB) {
+        List<Node> list = new ArrayList<>();
+        for (ColumnObject item : MatrixObjEntity.swvlanmacgroupMXObject().getColumnList()) {
+            Node hbox = createRow(item.getName().toLowerCase(), item.getDesc() + ":", null, true);
+            list.add(hbox);
+        }
+        Node hbox = createRow(parent_key, parent_key + ":", "" + parent.getId(), false);
+        hbox.setVisible(false);
+        list.add(hbox);
+        return list;
+    }
+
+    @Override
+    public void loadEntityData(BaseEntity entity, VBox contentVB) {
+        List<String> fieldList = MatrixObjEntity.swvlanmacgroupMXObject().getColumns().stream().map(e->e.toLowerCase()).collect(Collectors.toList());
+        Map<String, String> map = CommonToolUtil.getDeclaredFields(SwVlanMacGroupEntity.class, entity, fieldList);
+        for (ColumnObject item : MatrixObjEntity.swvlanmacgroupMXObject().getColumnList()) {
+            TextField field = (TextField) contentVB.lookup("#"+item.getName().toLowerCase());
+            field.setText(map.get(item.getName().toLowerCase()));
+        }
+    }
+
+    @Override
+    public BaseEntity saveEntity(BaseEntity entity, VBox contentVB) {
+        Map<String, String> map = new LinkedHashMap<>();
+        for (ColumnObject item : MatrixObjEntity.swvlanmacgroupMXObject().getColumnList()) {
+            TextField field = (TextField) contentVB.lookup("#" + item.getName().toLowerCase());
+            map.put(item.getName().toLowerCase(), field.getText());
+        }
+        TextField field = (TextField) contentVB.lookup("#" + parent_key);
+        map.put(parent_key, field.getText());
+
+        try {
+            Class<SwVlanMacGroupEntity> clazz = SwVlanMacGroupEntity.class;
+            SwVlanMacGroupEntity obj = clazz.newInstance();
+            if (null != entity) {
+                obj = (SwVlanMacGroupEntity) entity;
+            }
+            Field[] fields = clazz.getDeclaredFields();
+            for (Field f : fields) {
+                f.setAccessible(true);
+                f.set(obj, new SimpleStringProperty(map.get(f.getName())));
+            }
+            obj = this.entityDataManageService.addOrUpdateMacGroupEntity(obj, Integer.valueOf(map.get(parent_key)));
+            return obj;
+        } catch (Exception e) {
+        }
+        return null;
+    }
+
+    @Override
+    public Integer delEntity(BaseEntity entity) {
+        return this.entityDataManageService.deleteMacGroupEntity(Integer.valueOf(entity.getGid()));
+    }
+}

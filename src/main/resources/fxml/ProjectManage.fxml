@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.ContextMenu?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.geometry.Insets?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.shforegoer.sim.controller.ProjectManageCtrl">
+    <children>
+        <VBox>
+            <TableView fx:id="projectTBV" prefHeight="300.0" prefWidth="400.0">
+                <VBox.margin>
+                    <Insets left="10.0" top="10.0"/>
+                </VBox.margin>
+                <columns>
+                    <TableColumn prefWidth="150.0" text="Project Name" sortable="false"/>
+                    <TableColumn prefWidth="250.0" text="Database URL" sortable="false"/>
+                </columns>
+                <contextMenu>
+                    <ContextMenu>
+                        <items>
+                            <MenuItem fx:id="openProject" mnemonicParsing="false" text="Open" />
+                            <MenuItem fx:id="removeProject" mnemonicParsing="false" text="Remove" />
+                        </items>
+                    </ContextMenu>
+                </contextMenu>
+            </TableView>
+        </VBox>
+    </children>
+</fx:root>

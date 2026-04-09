@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.Line?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171"
+         xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.shforegoer.sim.controller.CustomParamViewCtrl">
+    <children>
+        <AnchorPane minHeight="0.0" minWidth="0.0">
+            <children>
+                <Label layoutX="60.0" layoutY="85.0" text="P(major) *">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="timeMajorA825" layoutX="220.0" layoutY="80.0" prefHeight="30" prefWidth="150" text="2.0" promptText="Input Parameter..." />
+                <CheckBox  fx:id="timeMajorA825Active" layoutX="380.0" layoutY="85.0" mnemonicParsing="false" text="Active" selected="true">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </CheckBox>
+                <Label layoutX="60.0" layoutY="135.0" text="MaxLatency(A825)">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="maxLatencyA825" layoutX="220.0" layoutY="130.0" prefHeight="30" prefWidth="150" />
+                <CheckBox fx:id="maxLatencyA825Active" layoutX="380.0" layoutY="135.0" mnemonicParsing="false" text="Active">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </CheckBox>
+                <!-- Right side -->
+                <Label layoutX="475.0" layoutY="85.0" text="t(AnalogPort.receive) *">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="timeReceiveAnalog" layoutX="640.0" layoutY="80.0" prefHeight="30" prefWidth="150" text="1.0" promptText="Input Parameter..." />
+                <CheckBox fx:id="timeReceiveAnalogActive" layoutX="800.0" layoutY="85.0" mnemonicParsing="false" text="Active" selected="true">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </CheckBox>
+                <Label layoutX="475.0" layoutY="135.0" text="MaxLatency(Analog)">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="maxLatencyAnalog" layoutX="640.0" layoutY="130.0" prefHeight="30" prefWidth="150" />
+                <CheckBox fx:id="maxLatencyAnalogActive" layoutX="800.0" layoutY="135.0" mnemonicParsing="false" text="Active">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </CheckBox>
+                <Button fx:id="saveBtn" layoutX="60.0" layoutY="380.0" mnemonicParsing="false" onAction="#saveParams" prefWidth="80" text="Save">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Button>
+                <Label fx:id="operateMsg" layoutX="180.0" layoutY="385.0" text="" textFill="red" wrapText="true">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                </Label>
+                <Line endX="6.0" endY="333.0" layoutX="455.0" layoutY="33.0" startX="6.0" startY="-5.0" stroke="#b29393" strokeWidth="0.5" />
+            </children>
+        </AnchorPane>
+    </children>
+</fx:root>

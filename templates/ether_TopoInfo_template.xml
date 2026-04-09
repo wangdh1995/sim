@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NetworkTopo ReleaseDate="{{releaseDate}}" >
+    <Switches>{% for k in switchList %}
+        <Switch Name="{{k.name}}" Guid="{{k.guid}}" IpAddress="{{k.ipAddress}}" ExtGuid="123" ATA="" HwType="{{k.hwType}}" ACL="{{k.aclEnable}}" ACLStartTime="{{k.aclStartTime}}" ACLEndTime="{{k.aclEndTime}}" LearnEnable="{{k.learnEnable}}">
+            <AswPhysPorts>{% for m in k.portList %}
+                <AswPhysPort DwellTime="-1" ExtGuid="123" Guid="{{m.guid}}" LinkedHwName="{{m.linkedHwName}}" LinkedHwPort="{{m.linkedHwPort}}" Medium="{{m.medium}}" Name="{{m.name}}" PortID="{{m.portIndex}}" Speed="{{m.speed}}" State="{{m.state}}" ACLGroupList="{{m.aclGroupList}}" VLANID="{{m.pvid}}" TrunkMode="{{m.trunkMode}}" LFC="{{m.lfc}}" PFC="{{m.pfc}}" PFCType="{{m.pfcType}}" LFCTHH="{{m.lfcThh}}" LFCTHL="{{m.lfcThl}}" PFCTHH0="{{m.pfcThh0}}" PFCTHL0="{{m.pfcThl0}}" PFCTHH1="{{m.pfcThh1}}" PFCTHL1="{{m.pfcThl1}}" PFCTHH2="{{m.pfcThh2}}" PFCTHL2="{{m.pfcThl2}}" PFCTHH3="{{m.pfcThh3}}" PFCTHL3="{{m.pfcThl3}}" ECN="{{m.ecn}}" ECNTHH="{{m.ecnThh}}" ECNTHL="{{m.ecnThl}}" PTPMode="{{m.ptpMode}}" PTPPeriod="{{m.ptpPeriod}}" PTPAccuracy="{{m.ptpAccuracy}}"/>{% endfor %}
+            </AswPhysPorts>
+            <ACLConfig>{% for a, b in k.aclMap.entrySet() %}
+                <Group GroupIndex="{{a}}" >{% for x in b %}
+                    <Rule RuleID="{{x.ruleId}}" AclType="{{x.aclType}}" Action="{{x.action}}" ProtocolType="{{x.protocolType}}" SrcAny="{{x.srcAny}}" DstAny="{{x.dstAny}}" SrcIPAddr="{{x.srcIpAddr}}" DstIPAddr="{{x.dstIpAddr}}" SrcIPWildcard="{{x.srcIpWildcard}}" DstIPWildcard="{{x.dstIpWildcard}}" SrcPort="{{x.srcPort}}" DstPort="{{x.dstPort}}" SrcMACAddress="{{x.srcMacAddress}}" DstMACAddress="{{x.dstMacAddress}}" SrcMACMask="{{x.srcMacMask}}" DstMACMask="{{x.dstMacMask}}" VLANID="{{x.vlanId}}" />{% endfor %}
+                </Group>{% endfor %}
+            </ACLConfig>
+            <MIRRORINGConfig>{% for v in k.mirrorList %}
+                <Group ID="{{v.groupId}}" Type="{{v.groupType}}">
+                    <MIRRORING_MONITORPORT ID="{{v.monitorId}}" Port="{{v.monitorPort}}" />
+                    <MIRRORING_SOURCE ID="{{v.sourceId}}" PortID="{{v.sourcePortId}}" Direction="{{v.sourcePortDirection}}" VLANID="{{v.sourcePortVlanId}}" />
+                </Group>{% endfor %}
+            </MIRRORINGConfig>{% if k.hwType == 'SK' %}
+            <HQOSConfig HqosMode="{{k.qosConfig.hqosMode}}" L4GroupNodeScheme="{{k.qosConfig.l4groupNodeScheme}}" L4QueueGroupScheme="{{k.qosConfig.l4queueGroupScheme}}" L3NodeScheme="{{k.qosConfig.l3nodeScheme}}" L2NodeScheme="{{k.qosConfig.l2nodeScheme}}" L1NodeScheme="{{k.qosConfig.l1nodeScheme}}" L0NodeScheme="{{k.qosConfig.l0nodeScheme}}" PriorityQueueDepth1="{{k.qosConfig.priorityQueueDepth1}}" PriorityQueueDepth2="{{k.qosConfig.priorityQueueDepth2}}" PriorityQueueDepth3="{{k.qosConfig.priorityQueueDepth3}}" PriorityQueueDepth4="{{k.qosConfig.priorityQueueDepth4}}" PriorityQueueDepth5="{{k.qosConfig.priorityQueueDepth5}}" />{% else %}
+            <QOSConfig IngressScheduleScheme="{{k.qosConfig.ingressScheduleScheme}}" EgressScheduleScheme="{{k.qosConfig.egressScheduleScheme}}" IngressPriorityQueueDepth1="{{k.qosConfig.ingressPriorityQueueDepth1}}" IngressPriorityQueueDepth2="{{k.qosConfig.ingressPriorityQueueDepth2}}" IngressPriorityQueueDepth3="{{k.qosConfig.ingressPriorityQueueDepth3}}" IngressPriorityQueueDepth4="{{k.qosConfig.ingressPriorityQueueDepth4}}" IngressPriorityQueueDepth5="{{k.qosConfig.ingressPriorityQueueDepth5}}" IngressPriorityQueueDepth6="{{k.qosConfig.ingressPriorityQueueDepth6}}" IngressPriorityQueueDepth7="{{k.qosConfig.ingressPriorityQueueDepth7}}" IngressPriorityQueueDepth8="{{k.qosConfig.ingressPriorityQueueDepth8}}" EgressPriorityQueueDepth1="{{k.qosConfig.egressPriorityQueueDepth1}}" EgressPriorityQueueDepth2="{{k.qosConfig.egressPriorityQueueDepth2}}" EgressPriorityQueueDepth3="{{k.qosConfig.egressPriorityQueueDepth3}}" EgressPriorityQueueDepth4="{{k.qosConfig.egressPriorityQueueDepth4}}" EgressPriorityQueueDepth5="{{k.qosConfig.egressPriorityQueueDepth5}}" EgressPriorityQueueDepth6="{{k.qosConfig.egressPriorityQueueDepth6}}" EgressPriorityQueueDepth7="{{k.qosConfig.egressPriorityQueueDepth7}}" EgressPriorityQueueDepth8="{{k.qosConfig.egressPriorityQueueDepth8}}" IngressPriorityQueueCapacity="{{k.qosConfig.ingressPriorityQueueCapacity}}" EgressPriorityQueueCapacity="{{k.qosConfig.egressPriorityQueueCapacity}}"/>{% endif %}
+            <VLANConfig VlanMode="{{k.vlanMode}}" >
+                <VLANSet>{% for v in k.vlanConfig %}
+                    <VLAN VLANID="{{v.vlanId}}" Name="{{v.vlanName}}" State="{{v.state}}" MacGroupIDList="{{v.macGroupList}}" />{% endfor %}
+                </VLANSet>
+                <MACGroupSet>{% for a, b in k.macGroupMap.entrySet() %}
+                    <MACGroup GroupId="{{a}}" >{% for x in b %}
+                        <MACMASK Mac="{{x.mac}}" PrefixMask="{{x.prefixMask}}" />{% endfor %}
+                    </MACGroup>{% endfor %}
+                </MACGroupSet>
+            </VLANConfig>
+        </Switch>{% endfor %}
+    </Switches>
+    <EndSystems>{% for k in endSystemList %}
+        <EndSystem ATA="-1" EdeSubscriberIndex="-1" EquipmentPosition="-1" HwTableBankIndex="-1" HwType="{{k.hwType}}" Name="{{k.name}}">
+            <CPUs>{% for v in k.cpuList %}
+                <CPU Name="{{v.name}}" Core="{{v.core}}" Mac="{{v.mac}}"/>{% endfor %}
+            </CPUs>
+			<PCIE PciePeriod="{{k.pciePeriod}}" PcieDepth="{{k.pcieDepth}}" />
+            <RDMA MaxSQwqe="{{k.maxSQwqe}}" MaxRQwqe="{{k.maxRQwqe}}" MaxCQwqe="{{k.maxCQwqe}}" />
+            <NICQueues>
+                <Queue id="0" Depth="{{k.depth0}}" MaxBandwidth="{{k.maxbandwidth0}}" />
+                <Queue id="1" Depth="{{k.depth1}}" MaxBandwidth="{{k.maxbandwidth1}}" />
+                <Queue id="3" Depth="{{k.depth3}}" MaxBandwidth="{{k.maxbandwidth3}}" />
+            </NICQueues>
+            <Switch CongestDrop="{{k.congestDrop}}" ArbiterPrio="{{k.arbiterPrio}}" />
+            <PortBond Mode="{{k.mode}}" />
+            <FlowControl LFC="{{k.lfc}}" PFC="{{k.pfc}}" PFCType="{{k.pfcType}}" LFCTHH="{{k.lfcthh}}" LFCTHL="{{k.lfcthl}}" PFCTHH0="{{k.pfcthh0}}" PFCTHL0="{{k.pfcthl0}}" PFCTHH1="{{k.pfcthh1}}" PFCTHL1="{{k.pfcthl1}}" PFCTHH2="{{k.pfcthh2}}" PFCTHL2="{{k.pfcthl2}}" PFCTHH3="{{k.pfcthh3}}" PFCTHL3="{{k.pfcthl3}}" />
+            <PTPConfig PtpMode="{{k.ptpmode}}" PtpIp="{{k.ptpip}}" PtpPort="{{k.ptpport}}" PtpPeriod="{{k.ptpperiod}}" PtpAccuracy="{{k.ptpaccuracy}}" />
+            <AesPhysPorts>{% for v in k.portList %}
+                <AesPhysPort Medium="{{v.medium}}" Name="{{v.name}}" Network="{{v.network}}" Speed="{{v.speed}}" />{% endfor %}
+            </AesPhysPorts>
+        </EndSystem>{% endfor %}
+    </EndSystems>
+</NetworkTopo>

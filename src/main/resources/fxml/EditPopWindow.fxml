@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<fx:root type="Pane" xmlns="http://javafx.com/javafx/8.0.171"
+         xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.shforegoer.sim.controller.EditPopWindowCtrl">
+    <children>
+        <VBox>
+            <ScrollPane minHeight="330" maxHeight="500" prefWidth="460">
+                <VBox.margin>
+                    <Insets left="10.0" top="10.0" />
+                </VBox.margin>
+                <VBox fx:id="contentVB">
+                    <HBox spacing="10">
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                        <Label text="Max_SQ_wqe:" prefWidth="120" prefHeight="30" alignment="CENTER_RIGHT"/>
+                        <TextField prefWidth="200" prefHeight="30" promptText="100" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <VBox.margin>
+                            <Insets top="10.0" />
+                        </VBox.margin>
+                        <Label text="Max_SQ_wqe:" prefWidth="120" prefHeight="30" alignment="CENTER_RIGHT"/>
+                        <TextField prefWidth="200" prefHeight="30" promptText="100" HBox.hgrow="ALWAYS" />
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+            <HBox alignment="CENTER_RIGHT">
+                <Button onAction="#clickBtn" prefHeight="28" prefWidth="60" text="确定">
+                    <HBox.margin>
+                        <Insets right="10.0" top="5.0"/>
+                    </HBox.margin>
+                </Button>
+            </HBox>
+        </VBox>
+    </children>
+</fx:root>
